@@ -1,0 +1,16 @@
+/* Style your widget here */
+.gsap-animation-class {
+    font-style: italic;
+}
+
+/* Make buttons clickable in edit mode */
+.gsap-animation-class .play-btn,
+.gsap-animation-class .pause-btn,
+.gsap-animation-class .resume-btn,
+.gsap-animation-class .stop-btn,
+.gsap-animation-class .reverse-btn {
+    pointer-events: all !important;
+    cursor: pointer !important;
+    z-index: 1000 !important;
+    position: relative !important;
+}

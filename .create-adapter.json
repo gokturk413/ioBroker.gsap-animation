@@ -1,0 +1,27 @@
+{
+    "cli": true,
+    "target": "directory",
+    "adapterName": "gsap-animation",
+    "title": "Gsap Animation Widget",
+    "description": "Gsap Animation Widget",
+    "keywords": [
+        "greensock",
+        "animation",
+        "gsap"
+    ],
+    "expert": "yes",
+    "features": [
+        "vis"
+    ],
+    "type": "visualization-widgets",
+    "releaseScript": "yes",
+    "authorName": "gokturk413",
+    "authorGithub": "gokturk413",
+    "authorEmail": "gokturk413@gmail.com",
+    "gitRemoteProtocol": "HTTPS",
+    "gitCommit": "no",
+    "defaultBranch": "main",
+    "license": "MIT License",
+    "dependabot": "yes",
+    "creatorVersion": "2.6.5"
+}

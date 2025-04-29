@@ -1,0 +1,110 @@
+<!--
+    ioBroker.vis gsap-animation Widget-Set
+
+    version: "0.0.1"
+
+    Copyright 2025 gokturk413 gokturk413@gmail.com
+-->
+<!-- here you can include so many css as you want -->
+<link rel="stylesheet" href="widgets/gsap-animation/css/style.css" />
+<!-- GSAP Library -->
+<script src="widgets/gsap-animation/lib/gsap.min.js"></script>
+<!-- GSAP Plugins -->
+<script src="widgets/gsap-animation/lib/MorphSVGPlugin.min.js"></script>
+<script src="widgets/gsap-animation/lib/MotionPathPlugin.min.js"></script>
+<!-- here you can include so many js-files as you want -->
+<script type="text/javascript" src="widgets/gsap-animation/js/gsap-animation.js"></script>
+
+<!-- Register GSAP plugins -->
+<script>
+    gsap.registerPlugin(MorphSVGPlugin, MotionPathPlugin);
+</script>
+
+<!--
+    ioBroker.vis gsap-animation Widget
+-->
+
+<script id="tplGsapAnimationControl"
+        type="text/ejs"
+        class="vis-tpl"
+        data-vis-prev='<div id="prev_tplGsapAnimationControl" style="position: relative; text-align: initial;padding: 4px "><div class="vis-widget_prev" style="width: 280px; height: 159px;"><div class="gsap-animation-control vis-widget-prev-body" style="padding:2px">GSAP Animation Control</div></div></div>'
+        data-vis-attrs="animationType/select,svg,css;
+            targetElementId/id;
+            animationEffect/select,,rotation,scale,skew,translate,translateX,translateY,opacity,morphSVG,fill,transform,motionPath;
+            pathId/id;
+            alignToPath/checkbox;
+            orientToPath/checkbox;
+            svgAttribute/select,,x,y,cx,cy,r,d,points,width,height,transform,fill,fill-opacity,color,rx,ry,stroke-dasharray,stroke-dashoffset,stroke-opacity,stroke-width;
+            duration/number,0.1,10;
+            ease/select,,none,power1.in,power1.out,power1.inOut,power2.in,power2.out,power2.inOut,power3.in,power3.out,power3.inOut,power4.in,power4.out,power4.inOut,back.in,back.out,back.inOut,elastic.in,elastic.out,elastic.inOut,bounce.in,bounce.out,bounce.inOut,steps(5),steps(10),circ.in,circ.out,circ.inOut,expo.in,expo.out,expo.inOut,sine.in,sine.out,sine.inOut;
+            valueFrom/string;
+            valueTo/string;
+            fillColorFrom/color;
+            fillColorTo/color;
+            repeat/string;
+            yoyo/checkbox;
+            transformOriginX/select,,left,center,right,0,50,100;
+            transformOriginY/select,,top,center,bottom,0,50,100;
+            transformOriginZ/string;
+            playOid/id;
+            pauseOid/id;
+            resumeOid/id;
+            stopOid/id;
+            reverseOid/id;
+            playCondition/select,exists,equal,not_equal,less_than,less_equal,greater_than,greater_equal;
+            playValue/string;
+            pauseCondition/select,exists,equal,not_equal,less_than,less_equal,greater_than,greater_equal;
+            pauseValue/string;
+            resumeCondition/select,exists,equal,not_equal,less_than,less_equal,greater_than,greater_equal;
+            resumeValue/string;
+            stopCondition/select,exists,equal,not_equal,less_than,less_equal,greater_than,greater_equal;
+            stopValue/string;
+            reverseCondition/select,exists,equal,not_equal,less_than,less_equal,greater_than,greater_equal;
+            reverseValue/string;
+            hideWidget/checkbox/false;"
+        data-vis-set="gsap-animation"
+        data-vis-type="control"
+        data-vis-name="GSAP Animation Control">
+    <div class="vis-widget <%== this.data.attr('class') %>" style="width:230px; height:210px;" id="<%= this.data.attr('wid') %>">
+        <div class="gsap-animation-control vis-widget-body <%== this.data.attr('class') %>" style="padding:2px">
+               <% if (!vis.editMode && data.hideWidget) { %>
+                <div style="display: none;">
+            <% } %>
+            <div>Animation Type: <%= this.data.attr('animationType') %></div>
+            <div>Target Element: <%= this.data.attr('targetElementId') %></div>
+            <div>Effect: <%= this.data.attr('animationEffect') || 'None' %></div>
+            <div>SVG Attribute: <%= this.data.attr('svgAttribute') || 'None' %></div>
+            <div>Duration: <%= this.data.attr('duration') %>s</div>
+            <div>Easing: <%= this.data.attr('ease') || 'power1.inOut' %></div>
+            <div>Value From: <%= this.data.attr('valueFrom') || '0' %></div>
+            <div>Value To: <%= this.data.attr('valueTo') || '100' %></div>
+            <% if (this.data.attr('fillColorFrom')) { %>
+            <div>Fill Color From: <%= this.data.attr('fillColorFrom') %></div>
+            <div>Fill Color To: <%= this.data.attr('fillColorTo') %></div>
+            <% } %>
+            <% if (this.data.attr('animationEffect') === 'rotation') { %>
+            <div>Transform Origin X: <%= this.data.attr('transformOriginX') || 'center' %></div>
+            <div>Transform Origin Y: <%= this.data.attr('transformOriginY') || 'center' %></div>
+            <div>Transform Origin Z: <%= this.data.attr('transformOriginZ') || '0' %></div>
+            <% } %>
+            <% if (this.data.attr('animationEffect') === 'motionPath') { %>
+            <div>Path ID: <%= this.data.attr('pathId') %></div>
+            <div>Align to Path: <%= this.data.attr('alignToPath') ? 'Yes' : 'No' %></div>
+            <div>Orient to Path: <%= this.data.attr('orientToPath') ? 'Yes' : 'No' %></div>
+            <% } %>
+            <div>Repeat: <%= this.data.attr('repeat') === '-1' ? 'Infinite' : (this.data.attr('repeat') || '0') %></div>
+            <div>Yoyo: <%= this.data.attr('yoyo') ? 'Yes' : 'No' %></div>
+            <div class="animation-controls" style="margin-top: 10px; display: flex; gap: 5px;">
+                <button class="play-btn" style="flex: 1; padding: 5px;">Play</button>
+                <button class="pause-btn" style="flex: 1; padding: 5px;">Pause</button>
+                <button class="resume-btn" style="flex: 1; padding: 5px;">Resume</button>
+                <button class="reverse-btn" style="flex: 1; padding: 5px;">Reverse</button>
+                <button class="stop-btn" style="flex: 1; padding: 5px;">Stop</button>
+            </div>
+            <div class="animation-status" style="margin-top: 10px; text-align: center;">
+                Status: <span class="status-text">Stopped</span>
+            </div>
+        </div>
+        <% vis.binds['gsap-animation'].createWidget(this.data.wid, this.view, this.data, this.style);%>
+    </div>
+</script>

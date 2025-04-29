@@ -1,0 +1,84 @@
+{
+    "common": {
+        "name": "gsap-animation",
+        "version": "0.0.1",
+        "news": {
+            "0.0.1": {
+                "en": "initial release",
+                "de": "Erstveröffentlichung",
+                "ru": "Начальная версия",
+                "pt": "lançamento inicial",
+                "nl": "Eerste uitgave",
+                "fr": "Première version",
+                "it": "Versione iniziale",
+                "es": "Versión inicial",
+                "pl": "Pierwsze wydanie",
+                "uk": "Початкова версія",
+                "zh-cn": "首次出版"
+            }
+        },
+        "titleLang": {
+            "en": "Gsap Animation Widget",
+            "de": "GSAP -Animations -Widget",
+            "ru": "Виджет анимации GSAP",
+            "pt": "Widget de animação GSAP",
+            "nl": "GSAP -animatiewidget",
+            "fr": "Widget d'animation GSAP",
+            "it": "Widget di animazione GSAP",
+            "es": "Widget de animación GSAP",
+            "pl": "Widżet animacji GSAP",
+            "uk": "Віджет анімації GSAP",
+            "zh-cn": "GSAP动画小部件"
+        },
+        "desc": {
+            "en": "Gsap Animation Widget",
+            "de": "GSAP -Animations -Widget",
+            "ru": "Виджет анимации GSAP",
+            "pt": "Widget de animação GSAP",
+            "nl": "GSAP -animatiewidget",
+            "fr": "Widget d'animation GSAP",
+            "it": "Widget di animazione GSAP",
+            "es": "Widget de animación GSAP",
+            "pl": "Widżet animacji GSAP",
+            "uk": "Віджет анімації GSAP",
+            "zh-cn": "GSAP动画小部件"
+        },
+        "authors": [
+            "gokturk413 <gokturk413@gmail.com>"
+        ],
+        "keywords": [
+            "greensock",
+            "animation",
+            "gsap"
+        ],
+        "licenseInformation": {
+            "type": "free",
+            "license": "MIT"
+        },
+        "platform": "Javascript/Node.js",
+        "icon": "gsap-animation.png",
+        "enabled": true,
+        "extIcon": "https://raw.githubusercontent.com/gokturk413/ioBroker.gsap-animation/main/admin/gsap-animation.png",
+        "readme": "https://github.com/gokturk413/ioBroker.gsap-animation/blob/main/README.md",
+        "loglevel": "info",
+        "tier": 3,
+        "restartAdapters": [
+            "vis"
+        ],
+        "onlyWWW": true,
+        "noConfig": true,
+        "singleton": true,
+        "type": "visualization-widgets",
+        "mode": "once",
+        "dependencies": [
+            "vis"
+        ],
+        "globalDependencies": []
+    },
+    "native": {
+        "option1": true,
+        "option2": "42"
+    },
+    "objects": [],
+    "instanceObjects": []
+}
